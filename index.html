@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>7AMOUDA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,400;0,700;0,800;0,900;1,900&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg:       #04080f;
+      --bg2:      #070d18;
+      --surf:     #0b1322;
+      --surf2:    #0f1a2e;
+      --blue:     #00c8ff;
+      --blue2:    rgba(0,200,255,0.12);
+      --blue3:    rgba(0,200,255,0.22);
+      --gold:     #f0a500;
+      --purple:   #7c3aed;
+      --snap:     #FFFC00;
+      --insta:    #e1306c;
+      --discord:  #5865f2;
+      --text:     #cce8f4;
+      --mid:      #5a8aa0;
+      --dim:      #2a4a5a;
+      --glow:     0 0 22px rgba(0,200,255,.35);
+      --glow2:    0 0 50px rgba(0,200,255,.2);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Rajdhani',sans-serif;overflow-x:hidden;cursor:none}
+
+    /* grid bg */
+    body::before{
+      content:'';position:fixed;inset:0;
+      background-image:
+        linear-gradient(rgba(0,200,255,.03) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(0,200,255,.03) 1px,transparent 1px);
+      background-size:60px 60px;pointer-events:none;z-index:0;
+    }
+
+    /* scanlines */
+    body::after{
+      content:'';position:fixed;inset:0;
+      background:repeating-linear-gradient(to bottom,transparent 0,transparent 3px,rgba(0,0,0,.06) 3px,rgba(0,0,0,.06) 4px);
+      pointer-events:none;z-index:200;
+    }
+
+    /* ── CURSOR ── */
+    #cur{
+      position:fixed;width:11px;height:11px;
+      background:var(--blue);border-radius:50%;
+      pointer-events:none;z-index:9999;
+      transform:translate(-50%,-50%);
+      transition:width .2s,height .2s,background .2s;
+      box-shadow:0 0 10px var(--blue),0 0 26px rgba(0,200,255,.4);
+    }
+    #ring{
+      position:fixed;width:34px;height:34px;
+      border:1px solid rgba(0,200,255,.5);border-radius:50%;
+      pointer-events:none;z-index:9998;
+      transform:translate(-50%,-50%);
+      transition:width .3s,height .3s,opacity .3s;opacity:.5;
+    }
+    #cur.h{width:20px;height:20px}
+    #ring.h{width:54px;height:54px;opacity:.2}
+
+    /* ── PARTICLES ── */
+    #pts{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .pt{
+      position:absolute;border-radius:50%;opacity:0;
+      background:var(--blue);
+      animation:floatUp var(--d) linear var(--dl) infinite;
+    }
+    @keyframes floatUp{
+      0%{opacity:0;transform:translateY(0) scale(1)}
+      10%{opacity:.5}90%{opacity:.1}
+      100%{opacity:0;transform:translateY(-100vh) scale(.2)}
+    }
+
+    /* ── HERO ── */
+    #hero{
+      position:relative;z-index:1;
+      min-height:100vh;
+      display:flex;flex-direction:column;align-items:center;justify-content:center;
+      padding:80px 24px 100px;text-align:center;overflow:hidden;
+    }
+    .hero-glow{
+      position:absolute;width:600px;height:600px;border-radius:50%;
+      background:radial-gradient(circle,rgba(0,200,255,.08) 0%,transparent 65%);
+      top:50%;left:50%;transform:translate(-50%,-50%);
+      pointer-events:none;
+      animation:gPulse 5s ease-in-out infinite;
+    }
+    @keyframes gPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+
+    /* corners */
+    .c{position:absolute;width:55px;height:55px;opacity:.35}
+    .c.tl{top:22px;left:22px;border-top:2px solid var(--blue);border-left:2px solid var(--blue)}
+    .c.tr{top:22px;right:22px;border-top:2px solid var(--blue);border-right:2px solid var(--blue)}
+    .c.bl{bottom:22px;left:22px;border-bottom:2px solid var(--blue);border-left:2px solid var(--blue)}
+    .c.br{bottom:22px;right:22px;border-bottom:2px solid var(--blue);border-right:2px solid var(--blue)}
+
+    /* avatar */
+    .av-wrap{position:relative;width:150px;height:150px;margin:0 auto 30px;opacity:0;animation:fadeUp .8s ease forwards .2s}
+    .av-spin{
+      position:absolute;inset:-12px;border-radius:50%;
+      border:1.5px solid transparent;
+      background:conic-gradient(var(--blue),var(--gold),var(--blue)) border-box;
+      -webkit-mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+      mask:linear-gradient(#fff 0 0) padding-box,linear-gradient(#fff 0 0);
+      -webkit-mask-composite:destination-out;mask-composite:exclude;
+      animation:spin 6s linear infinite;
+    }
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .av-inner{
+      width:150px;height:150px;border-radius:50%;
+      background:var(--surf2);border:2px solid var(--blue3);
+      display:flex;align-items:center;justify-content:center;font-size:60px;
+    }
+    .status{
+      position:absolute;bottom:6px;right:2px;
+      background:var(--bg2);border:1px solid var(--blue3);
+      border-radius:20px;padding:3px 10px 3px 7px;
+      display:flex;align-items:center;gap:5px;
+      font-family:'Share Tech Mono',monospace;font-size:10px;color:#39ff64;white-space:nowrap;
+    }
+    .sdot{width:6px;height:6px;border-radius:50%;background:#39ff64;box-shadow:0 0 6px #39ff64;animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+
+    .tag{
+      font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.2em;
+      color:var(--blue);text-transform:uppercase;margin-bottom:12px;
+      opacity:0;animation:fadeUp .7s ease forwards .35s;
+    }
+    .hero-name{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(60px,14vw,130px);font-weight:900;line-height:.88;letter-spacing:-2px;
+      color:var(--text);margin-bottom:10px;
+      opacity:0;animation:fadeUp .8s ease forwards .5s;
+    }
+    .hero-name .b{color:var(--blue);text-shadow:0 0 30px rgba(0,200,255,.6),0 0 70px rgba(0,200,255,.2)}
+    .hero-sub{
+      font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--mid);
+      margin-bottom:20px;letter-spacing:.06em;
+      opacity:0;animation:fadeUp .8s ease forwards .65s;
+    }
+    .hero-sub span{color:var(--blue)}
+    .hero-bio{
+      font-size:17px;font-weight:500;line-height:1.7;color:var(--mid);
+      max-width:460px;margin:0 auto 0;
+      opacity:0;animation:fadeUp .8s ease forwards .8s;
+    }
+
+    /* scroll arrow */
+    .scroll-arrow{
+      position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+      display:flex;flex-direction:column;align-items:center;gap:6px;
+      opacity:0;animation:fadeUp 1s ease forwards 1.3s;
+    }
+    .arrow-line{width:1px;height:48px;background:linear-gradient(to bottom,var(--blue),transparent);animation:sAnim 2s ease-in-out infinite}
+    @keyframes sAnim{0%,100%{opacity:.5;transform:scaleY(1)}50%{opacity:1;transform:scaleY(1.3)}}
+    .arrow-txt{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+
+    /* ── SHARED ── */
+    hr.div{border:none;border-top:1px solid rgba(0,200,255,.08);position:relative;z-index:1}
+    .sec{position:relative;z-index:1;padding:80px 24px;text-align:center}
+    .sec.dark{background:var(--bg2)}
+    .eyebrow{
+      font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.2em;
+      text-transform:uppercase;color:var(--blue);
+      display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:14px;
+    }
+    .eyebrow::before,.eyebrow::after{content:'';width:36px;height:1px;background:var(--blue);opacity:.4}
+    .stitle{
+      font-family:'Barlow Condensed',sans-serif;
+      font-size:clamp(30px,5vw,56px);font-weight:900;letter-spacing:-1px;
+      color:var(--text);margin-bottom:36px;
+    }
+    .stitle .b{color:var(--blue);text-shadow:0 0 14px rgba(0,200,255,.35)}
+    .stitle .g{color:var(--gold);text-shadow:0 0 14px rgba(240,165,0,.35)}
+
+    /* ── PUBG CARD ── */
+    .pubg-card{
+      display:inline-flex;align-items:center;gap:28px;
+      background:var(--surf);border:1px solid var(--blue3);
+      padding:28px 38px;max-width:480px;width:100%;
+      position:relative;overflow:hidden;
+    }
+    .pubg-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(to bottom,var(--gold),var(--blue))}
+    .pubg-card::after{content:'';position:absolute;top:-50px;right:-50px;width:130px;height:130px;background:radial-gradient(circle,rgba(240,165,0,.07),transparent 70%)}
+    .pubg-icon{font-size:50px;flex-shrink:0}
+    .pubg-info{text-align:left}
+    .plabel{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:3px}
+    .pname{font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--gold);text-shadow:0 0 14px rgba(240,165,0,.4);letter-spacing:1px;margin-bottom:5px}
+    .pid{font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--mid);display:flex;align-items:center;gap:5px}
+    .pid .lbl{color:var(--blue)}
+    .copy-btn{
+      margin-top:10px;display:inline-flex;align-items:center;gap:6px;
+      font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+      color:var(--bg);background:var(--blue);border:none;padding:7px 14px;
+      cursor:none;transition:background .3s,box-shadow .3s;box-shadow:var(--glow);
+    }
+    .copy-btn:hover{background:#33d6ff;box-shadow:var(--glow2)}
+    .copy-btn.ok{background:#39ff64;box-shadow:0 0 20px rgba(57,255,100,.4)}
+
+    /* ── SOCIAL GRID ── */
+    .social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;max-width:820px;margin:0 auto}
+    .scard{
+      display:flex;flex-direction:column;align-items:center;gap:12px;
+      padding:28px 20px;background:var(--surf);border:1px solid rgba(0,200,255,.1);
+      text-decoration:none;position:relative;overflow:hidden;
+      transition:transform .35s,border-color .35s,box-shadow .35s;
+    }
+    .scard::before{content:'';position:absolute;inset:0;background:rgba(0,200,255,.04);opacity:0;transition:opacity .35s}
+    .scard:hover{transform:translateY(-6px)}
+    .scard:hover::before{opacity:1}
+    .scard.snap:hover {border-color:rgba(255,252,0,.45);box-shadow:0 0 40px rgba(255,252,0,.12)}
+    .scard.insta:hover{border-color:rgba(225,48,108,.45);box-shadow:0 0 40px rgba(225,48,108,.12)}
+    .scard.disc:hover {border-color:rgba(88,101,242,.45);box-shadow:0 0 40px rgba(88,101,242,.12)}
+    .sicon{
+      width:62px;height:62px;border-radius:16px;
+      display:flex;align-items:center;justify-content:center;font-size:28px;
+      background:var(--surf2);border:1px solid rgba(0,200,255,.12);
+      transition:border-color .35s,transform .35s;position:relative;z-index:1;
+    }
+    .scard:hover .sicon{transform:scale(1.1)}
+    .scard.snap:hover  .sicon{border-color:rgba(255,252,0,.4)}
+    .scard.insta:hover .sicon{border-color:rgba(225,48,108,.4)}
+    .scard.disc:hover  .sicon{border-color:rgba(88,101,242,.4)}
+    .splatform{
+      font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;letter-spacing:1px;
+      color:var(--text);position:relative;z-index:1;transition:color .35s;
+    }
+    .scard.snap:hover  .splatform{color:var(--snap)}
+    .scard.insta:hover .splatform{color:var(--insta)}
+    .scard.disc:hover  .splatform{color:var(--discord)}
+    .shandle{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);position:relative;z-index:1}
+    .sarrow{
+      font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);
+      display:flex;align-items:center;gap:4px;position:relative;z-index:1;
+      transition:color .35s,gap .3s;
+    }
+    .scard:hover .sarrow{gap:8px}
+    .scard.snap:hover  .sarrow{color:var(--snap)}
+    .scard.insta:hover .sarrow{color:var(--insta)}
+    .scard.disc:hover  .sarrow{color:var(--discord)}
+
+    /* ── ABOUT ── */
+    .about-box{
+      max-width:620px;margin:0 auto;background:var(--surf);
+      border:1px solid rgba(0,200,255,.12);padding:40px;position:relative;overflow:hidden;
+    }
+    .about-box::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:2px;
+      background:linear-gradient(90deg,transparent,var(--blue),var(--gold),transparent);
+    }
+    .about-text{font-size:18px;font-weight:500;line-height:1.85;color:var(--mid)}
+    .about-text strong{color:var(--blue);font-weight:700}
+    .about-text .g{color:var(--gold)}
+
+    /* ── GAMES ── */
+    .games-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:700px;margin:0 auto}
+    .game-card{
+      background:var(--surf);border:1px solid rgba(0,200,255,.1);
+      padding:22px 18px;text-align:center;
+      transition:transform .3s,border-color .3s,box-shadow .3s;
+    }
+    .game-card:hover{transform:translateY(-5px);border-color:var(--blue3);box-shadow:var(--glow2)}
+    .game-emoji{font-size:34px;margin-bottom:10px;display:block}
+    .game-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:.5px}
+
+    /* ── FOOTER ── */
+    footer{
+      position:relative;z-index:1;padding:26px 24px;background:#020508;
+      border-top:1px solid rgba(0,200,255,.07);
+      display:flex;align-items:center;justify-content:center;
+    }
+    .ftxt{font-family:'Share Tech Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--dim);text-align:center}
+    .ftxt .b{color:var(--blue)}
+
+    /* ── TOAST ── */
+    .toast{
+      position:fixed;bottom:30px;left:50%;
+      transform:translateX(-50%) translateY(16px);
+      background:var(--surf2);border:1px solid var(--blue3);
+      padding:10px 22px;font-family:'Share Tech Mono',monospace;
+      font-size:11px;color:var(--blue);letter-spacing:.1em;
+      opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:1000;
+    }
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+    /* ── ANIM ── */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    @media(max-width:580px){
+      .pubg-card{flex-direction:column;text-align:center;padding:26px 20px}
+      .pubg-info{text-align:center}
+      .pubg-card::before{width:100%;height:3px;top:0;left:0}
+      .pid{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="ring"></div>
+<div id="pts"></div>
+<div class="toast" id="toast">✓ ID COPIED</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="c tl"></div><div class="c tr"></div>
+  <div class="c bl"></div><div class="c br"></div>
+
+  <div class="av-wrap">
+    <div class="av-spin"></div>
+    <div class="av-inner">🎮</div>
+    <div class="status"><div class="sdot"></div>ONLINE</div>
+  </div>
+
+  <div class="tag">// Personal Profile · Welcome</div>
+  <h1 class="hero-name"><span class="b">7AMOUDA</span></h1>
+  <p class="hero-sub"><span>Software Engineer</span> · PUBG Mobile Player · Gamer</p>
+  <p class="hero-bio">I love learning new things — whether in coding or gaming 🎮💻</p>
+
+  <div class="scroll-arrow">
+    <div class="arrow-line"></div>
+    <span class="arrow-txt">Scroll</span>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ══ PUBG ══ -->
+<section class="sec dark">
+  <div class="eyebrow">Gaming</div>
+  <h2 class="stitle reveal">PUBG <span class="g">Mobile</span></h2>
+  <div class="pubg-card reveal">
+    <div class="pubg-icon">🔫</div>
+    <div class="pubg-info">
+      <div class="plabel">In-Game Name</div>
+      <div class="pname">بلاير</div>
+      <div class="pid"><span class="lbl">ID :</span><span>5660557440</span></div>
+      <button class="copy-btn" id="copyBtn" onclick="copyID()">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy ID
+      </button>
+    </div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ══ GAMES ══ -->
+<section class="sec">
+  <div class="eyebrow">Interests</div>
+  <h2 class="stitle reveal">I Love <span class="b">Gaming</span></h2>
+  <div class="games-grid">
+    <div class="game-card reveal"><span class="game-emoji">🔫</span><div class="game-name">PUBG Mobile</div></div>
+    <div class="game-card reveal"><span class="game-emoji">⚔️</span><div class="game-name">Action RPG</div></div>
+    <div class="game-card reveal"><span class="game-emoji">🏆</span><div class="game-name">Competitive</div></div>
+    <div class="game-card reveal"><span class="game-emoji">🕹️</span><div class="game-name">New Games</div></div>
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ══ SOCIAL ══ -->
+<section class="sec dark">
+  <div class="eyebrow">Connect</div>
+  <h2 class="stitle reveal">Social <span class="b">Media</span></h2>
+  <div class="social-grid">
+
+    <a href="https://snapchat.com/t/c02LykMr" target="_blank" class="scard snap reveal">
+      <div class="sicon">👻</div>
+      <div class="splatform">Snapchat</div>
+      <div class="shandle">7amouda.alali</div>
+      <div class="sarrow">Open ↗</div>
+    </a>
+
+    <a href="https://www.instagram.com/7amouda.alali?igsh=cHlxOXd5dWh6bW5x&utm_source=qr" target="_blank" class="scard insta reveal">
+      <div class="sicon">📸</div>
+      <div class="splatform">Instagram</div>
+      <div class="shandle">@7amouda.alali</div>
+      <div class="sarrow">Open ↗</div>
+    </a>
+
+    <a href="https://discord.gg/X477G4k3m" target="_blank" class="scard disc reveal">
+      <div class="sicon">🎧</div>
+      <div class="splatform">Discord</div>
+      <div class="shandle">Join Server</div>
+      <div class="sarrow">Open ↗</div>
+    </a>
+
+  </div>
+</section>
+
+<hr class="div"/>
+
+<!-- ══ ABOUT ══ -->
+<section class="sec">
+  <div class="eyebrow">About Me</div>
+  <h2 class="stitle reveal">Who Is <span class="b">7amouda?</span></h2>
+  <div class="about-box reveal">
+    <p class="about-text">
+      I'm <strong>Mohammed Al-Ali</strong> — a software engineer who loves learning and gaming.<br><br>
+      I'm always looking to learn new things, whether in programming or in the gaming world.
+      A serious <span class="g"><strong>PUBG Mobile</strong></span> player,
+      and at the same time working on growing myself as a developer every single day. 🎮💻
+    </p>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p class="ftxt">© 2025 <span class="b">7AMOUDA</span> · All Rights Reserved · Made with 💙</p>
+</footer>
+
+<script>
+  // particles
+  const pts = document.getElementById('pts');
+  for(let i=0;i<45;i++){
+    const p=document.createElement('div');
+    p.className='pt';
+    const size=Math.random()>.7?3:2;
+    p.style.cssText=`left:${Math.random()*100}%;bottom:${Math.random()*15}%;width:${size}px;height:${size}px;--d:${6+Math.random()*12}s;--dl:${Math.random()*9}s`;
+    pts.appendChild(p);
+  }
+
+  // cursor
+  const cur=document.getElementById('cur'),ring=document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+  (function a(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(a)})();
+  document.querySelectorAll('a,button,.game-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.classList.add('h');ring.classList.add('h')});
+    el.addEventListener('mouseleave',()=>{cur.classList.remove('h');ring.classList.remove('h')});
+  });
+
+  // reveal
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*90)});
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+  // copy ID
+  function copyID(){
+    navigator.clipboard.writeText('5660557440').then(()=>{
+      const b=document.getElementById('copyBtn');
+      b.classList.add('ok');b.textContent='✓ Copied!';
+      const t=document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(()=>{b.classList.remove('ok');b.innerHTML='<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy ID';t.classList.remove('show')},2500);
+    });
+  }
+</script>
+</body>
+</html>
